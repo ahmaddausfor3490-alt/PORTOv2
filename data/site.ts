@@ -71,6 +71,9 @@ export const experience: TimelineItem[] = [
   },
 ];
 
+const linkedinUrl =
+  "https://www.linkedin.com/in/ahmad-firdaus-60a8bb390";
+
 // Isi projects.json dan pictures.json diubah lewat Pages CMS (formulirnya di .pages.yml).
 type Project = {
   name: string;
@@ -87,7 +90,7 @@ export const showcase = {
   projects: projects as Project[],
   pictures: pictures as Picture[],
   linkedin: {
-    url: "https://www.linkedin.com/in/ahmad-firdaus-60a8bb390",
+    url: linkedinUrl,
     name: "Ahmad Firdaus",
     location: "Banjarmasin, Kalimantan Selatan",
     organization: { name: "HMTI UIN Antasari", logo: hmtiLogo },
@@ -96,6 +99,15 @@ export const showcase = {
   // CONTOH, ganti dengan playlist sendiri: Spotify > Bagikan > Salin tautan.
   spotify: "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M",
 };
+
+export const email = "ahmaddausfor3490@gmail.com";
+
+// Logo tiap label ada di components/Contact.tsx.
+export const socials = [
+  { label: "LinkedIn", handle: "Ahmad Firdaus", url: linkedinUrl },
+  { label: "GitHub", handle: "ahmaddausfor3490-alt", url: "https://github.com/ahmaddausfor3490-alt" },
+  { label: "Instagram", handle: "@firdauskiee7", url: "https://www.instagram.com/firdauskiee7" },
+] as const;
 
 // `id` harus sama dengan atribut id pada <section>.
 export const navItems = [
