@@ -1,0 +1,45 @@
+[
+  {
+    "name": "Website MTsN 5 Tanah Laut",
+    "description": "Prototipe website madrasah dengan halaman berita dan galeri, serta panel admin untuk mengelola isinya.",
+    "tech": [
+      "Laravel",
+      "Filament",
+      "Tailwind CSS"
+    ],
+    "image": "/projects/mtsn-beranda.webp"
+  },
+  {
+    "name": "WargaHub",
+    "description": "Aplikasi Android untuk mencatat laporan warga, dengan login, peran warga dan petugas, pencarian, serta tema gelap.",
+    "tech": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Room"
+    ],
+    "image": "/projects/wargahub.webp",
+    "github": "https://github.com/ahmaddausfor3490-alt/WargaHUB06_240104040142"
+  },
+  {
+    "name": "PDF Converter",
+    "description": "Aplikasi web yang menggabungkan beberapa gambar menjadi satu PDF langsung di browser.",
+    "tech": [
+      "JavaScript",
+      "Express",
+      "jsPDF"
+    ],
+    "image": "/projects/pdf-converter.webp",
+    "demo": "https://image-to-pdf-converter-pink.vercel.app",
+    "github": "https://github.com/ahmaddausfor3490-alt/image_to_pdf_converter"
+  },
+  {
+    "name": "SiPakar",
+    "description": "Sistem pakar desktop yang merekomendasikan jurusan kuliah dari 15 pertanyaan dengan metode forward chaining.",
+    "tech": [
+      "Java Swing",
+      "MySQL"
+    ],
+    "image": "/projects/sipakar.webp",
+    "github": "https://github.com/ahmaddausfor3490-alt/SiPakar"
+  }
+]

@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-night: #030610;
+  --color-brand: #2b66f0;
+  --color-panel: #1b2542;
+  /* Segoe UI hanya ada di Windows; perangkat lain memakai font bawaannya. */
+  --font-sans: "Segoe UI", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Layar yang cukup besar untuk animasi "berhenti lalu berubah"; sama dengan syarat di Showcase.tsx. */
+@custom-variant pin (@media (min-width: 64rem) and (min-height: 37rem) and (prefers-reduced-motion: no-preference));
+
+html {
+  background: var(--color-night);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-night);
+  color: #f5f6ff;
+}
+
+/* ---------- Hero ---------- */
+.hero-title {
+  font-size: max(min(10vw, 2.5rem), min(8.2vw, 7.5rem));
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  word-spacing: 0.1em;
+  text-shadow: 0 4px 40px rgb(3 6 16 / 0.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Judul baru muncul setelah hutan terbuka (dianimasikan GSAP di Hero.tsx). */
+  .hero-title {
+    opacity: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---------- About ---------- */
+/* Batas lembut yang turun dari atas ke bawah; --reveal digerakkan GSAP di About.tsx. */
+.about-silhouette {
+  --reveal: 100%;
+  visibility: hidden;
+  mask: linear-gradient(to bottom, transparent 45.5%, black 54.5%) 0
+    var(--reveal) / 100% 220% no-repeat;
+}
+
+/* ---------- Showcase ---------- */
+/* Lubang yang melebar dari tengah sketsa; --reveal digerakkan GSAP di Showcase.tsx. */
+.showcase-sketch {
+  --reveal: 0%;
+  mask: radial-gradient(
+    circle at 52% 56%,
+    transparent calc(var(--reveal) - 16%),
+    black var(--reveal)
+  );
 }

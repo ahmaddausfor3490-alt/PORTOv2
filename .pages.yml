@@ -1,0 +1,83 @@
+# Formulir panel admin di https://app.pagescms.org
+media:
+  - name: projects
+    label: Gambar project
+    input: public/projects
+    output: /projects
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: gallery
+    label: Foto galeri
+    input: public/gallery
+    output: /gallery
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+content:
+  - name: projects
+    label: Projects
+    type: file
+    path: data/projects.json
+    list: true
+    operations:
+      delete: false
+    fields:
+      - name: name
+        label: Nama project
+        type: string
+        required: true
+      - name: description
+        label: Deskripsi singkat
+        type: text
+        required: true
+      - name: tech
+        label: Teknologi
+        type: string
+        list: true
+        required: true
+      - name: image
+        label: Gambar
+        description: Paling pas mendatar 1200x750. Ukuran lain dipotong otomatis.
+        type: image
+        required: true
+        options:
+          media: projects
+      - name: demo
+        label: Tautan demo
+        description: Diawali https://. Kosongkan bila tidak ada.
+        type: string
+        pattern:
+          regex: "^(https://.+)?$"
+          message: Tautan harus diawali https://
+      - name: github
+        label: Tautan GitHub
+        description: Diawali https://. Kosongkan bila tidak ada.
+        type: string
+        pattern:
+          regex: "^(https://.+)?$"
+          message: Tautan harus diawali https://
+
+  - name: pictures
+    label: Foto galeri
+    type: file
+    path: data/pictures.json
+    list: true
+    operations:
+      delete: false
+    fields:
+      - name: src
+        label: Foto
+        description: Foto pertama juga tampil di kartu Pictures.
+        type: image
+        required: true
+        options:
+          media: gallery
+      - name: alt
+        label: Keterangan foto
+        description: Dibacakan untuk pengunjung tunanetra.
+        type: string
+        required: true
+      - name: wide
+        label: Foto mendatar
+        description: Nyalakan untuk foto mendatar supaya sisi kiri dan kanannya tidak terpotong.
+        type: boolean

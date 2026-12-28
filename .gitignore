@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# foto asli berukuran besar; versi webnya ada di public/gallery
+/foto
+
+# catatan kerja lokal
+/handoffs
